@@ -5,3 +5,8 @@ export { default as Badge } from "./Badge";
 export { default as Select } from "./Select";
 export { default as Pagination } from "./Pagination";
 export { default as Spinner } from "./Spinner";
+export { default as ProgressBar } from "./ProgressBar";
+export { default as Modal } from "./Modal";
+export { default as DropdownMenu } from "./DropdownMenu";
+export { default as Textarea } from "./Textarea";
+export { default as HoursInput } from "./HoursInput";

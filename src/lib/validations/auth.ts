@@ -5,11 +5,13 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Email is required")
     .email("Please enter a valid email address"),
+
   password: z
     .string()
     .min(1, "Password is required")
     .min(4, "Password must be at least 4 characters"),
-  rememberMe: z.boolean().optional().default(false),
+
+  rememberMe: z.boolean().default(false),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;

@@ -91,7 +91,11 @@ export default function LoginPage() {
             />
 
             {/* Remember Me */}
-            <Checkbox label="Remember me" {...register("rememberMe")} />
+            <Checkbox
+              label="Remember me"
+              {...register("rememberMe")}
+              defaultChecked={false}
+            />
 
             {/* Submit Button */}
             <Button
@@ -127,8 +131,8 @@ export default function LoginPage() {
             Introducing ticktock, our cutting-edge timesheet web application
             designed to revolutionize how you manage employee work hours. With
             ticktock, you can effortlessly track and monitor employee attendance
-            and productivity from anywhere, anytime, using any internet-connected
-            device.
+            and productivity from anywhere, anytime, using any
+            internet-connected device.
           </p>
         </div>
       </div>

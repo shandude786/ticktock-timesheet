@@ -14,7 +14,10 @@ const entrySchema = z.object({
   projectId: z.string().min(1, "Please select a project"),
   workType: z.string().min(1, "Please select type of work"),
   taskDescription: z.string().min(1, "Task description is required"),
-  hours: z.number().min(1, "Hours must be at least 1").max(24, "Hours cannot exceed 24"),
+  hours: z.coerce
+    .number()
+    .min(1, "Hours must be at least 1")
+    .max(24, "Hours cannot exceed 24"),
 });
 
 type EntryFormValues = z.infer<typeof entrySchema>;

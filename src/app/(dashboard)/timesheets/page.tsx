@@ -1,29 +1,101 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { redirect } from "next/navigation";
-import { ROUTES } from "@/constants";
+"use client";
 
-export default async function TimesheetsPage() {
-  const session = await getServerSession(authOptions);
+import { useState } from "react";
+import { useTimesheets } from "@/hooks/useTimesheets";
+import TimesheetTable from "@/components/timesheets/TimesheetTable";
+import TimesheetFilters from "@/components/timesheets/TimesheetFilters";
+import { Pagination, Select, Spinner } from "@/components/ui";
+import { TimesheetFilters as FilterType, SortConfig } from "@/types";
+import { DEFAULT_PER_PAGE, PER_PAGE_OPTIONS } from "@/constants";
 
-  if (!session) {
-    redirect(ROUTES.LOGIN);
-  }
+export default function TimesheetsPage() {
+  // State
+  const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
+  const [filters, setFilters] = useState<FilterType>({ status: "ALL" });
+  const [sort, setSort] = useState<SortConfig>({
+    column: "weekNumber",
+    direction: "asc",
+  });
+
+  // Fetch data
+  const { timesheets, pagination, isLoading, error } = useTimesheets(
+    page,
+    perPage,
+    filters,
+    sort
+  );
+
+  // Handlers
+  const handleFilterChange = (newFilters: FilterType) => {
+    setFilters(newFilters);
+    setPage(1); // Reset to first page on filter change
+  };
+
+  const handleSortChange = (newSort: SortConfig) => {
+    setSort(newSort);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handlePerPageChange = (newPerPage: number) => {
+    setPerPage(newPerPage);
+    setPage(1); // Reset to first page on per page change
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="bg-white rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">
-            Welcome, {session.user?.name}!
-          </h1>
-          <p className="text-gray-600 mb-4">
-            You are logged in as {session.user?.email}
-          </p>
-          <p className="text-gray-500">
-            Dashboard will be implemented in Phase 3.
-          </p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900">Your Timesheets</h1>
+      </div>
+
+      {/* Card Container */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        {/* Filters */}
+        <div className="p-4 border-b border-gray-200">
+          <TimesheetFilters filters={filters} onFilterChange={handleFilterChange} />
         </div>
+
+        {/* Table */}
+        {error ? (
+          <div className="p-8 text-center text-red-600">{error}</div>
+        ) : isLoading && timesheets.length === 0 ? (
+          <div className="p-8 flex justify-center">
+            <Spinner size="lg" />
+          </div>
+        ) : (
+          <TimesheetTable
+            timesheets={timesheets}
+            sort={sort}
+            onSortChange={handleSortChange}
+            isLoading={isLoading}
+          />
+        )}
+
+        {/* Pagination */}
+        {pagination && pagination.totalPages > 0 && (
+          <div className="p-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            {/* Per Page Selector */}
+            <div className="flex items-center gap-2">
+              <Select
+                value={String(perPage)}
+                onChange={(e) => handlePerPageChange(Number(e.target.value))}
+                options={PER_PAGE_OPTIONS}
+                className="w-32"
+              />
+            </div>
+
+            {/* Pagination Controls */}
+            <Pagination
+              currentPage={pagination.currentPage}
+              totalPages={pagination.totalPages}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

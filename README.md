@@ -145,17 +145,6 @@ src/
 
 5. **Date Filtering**: Filters show weeks that overlap with the selected date range.
 
-## ⏱️ Time Spent
-
-| Phase | Time |
-|-------|------|
-| Setup & Configuration | 1.5 hrs |
-| Authentication | 2 hrs |
-| Dashboard Table View | 3.5 hrs |
-| List View & CRUD | 4 hrs |
-| Polish & Responsive | 2 hrs |
-| Documentation | 1 hr |
-| **Total** | **~14 hours** |
 
 ## 🧪 Running Tests (Optional)
 ```bash

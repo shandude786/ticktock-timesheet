@@ -2,6 +2,32 @@
 
 @import "tailwindcss";
 
+@theme {
+  /* Font */
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  /* Primary Colors */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Status Colors */
+  --color-status-completed: #22c55e;
+  --color-status-completed-bg: #dcfce7;
+  --color-status-incomplete: #eab308;
+  --color-status-incomplete-bg: #fef9c3;
+  --color-status-missing: #ef4444;
+  --color-status-missing-bg: #fee2e2;
+}
+
 html {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }

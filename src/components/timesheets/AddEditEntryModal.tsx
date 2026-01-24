@@ -47,7 +47,7 @@ export default function AddEditEntryModal({
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<EntryFormValues>({
+  } = useForm<z.input<typeof entrySchema>>({
     resolver: zodResolver(entrySchema),
     defaultValues: {
       projectId: "",
@@ -78,8 +78,9 @@ export default function AddEditEntryModal({
     }
   }, [isOpen, mode, entry, reset]);
 
-  const handleFormSubmit = async (data: EntryFormValues) => {
-    await onSubmit(data);
+  const handleFormSubmit = async (data: z.input<typeof entrySchema>) => {
+    const parsed = entrySchema.parse(data);
+    await onSubmit(parsed);
     onClose();
   };
 
@@ -150,8 +151,8 @@ export default function AddEditEntryModal({
           render={({ field }) => (
             <HoursInput
               label="Hours *"
-              value={field.value}
-              onChange={field.onChange}
+              value={Number(field.value ?? 0)}
+              onChange={(v) => field.onChange(Number(v))}
               min={1}
               max={24}
               error={errors.hours?.message}

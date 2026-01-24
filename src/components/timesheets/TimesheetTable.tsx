@@ -23,13 +23,11 @@ export default function TimesheetTable({
 }: TimesheetTableProps) {
   const handleSort = (column: SortColumn) => {
     if (sort.column === column) {
-      // Toggle direction
       onSortChange({
         column,
         direction: sort.direction === "asc" ? "desc" : "asc",
       });
     } else {
-      // New column, default to ascending
       onSortChange({ column, direction: "asc" });
     }
   };
@@ -45,8 +43,45 @@ export default function TimesheetTable({
     );
   };
 
-  return (
-    <div className="overflow-x-auto">
+  // Mobile Card View
+  const MobileView = () => (
+    <div className="md:hidden space-y-4 p-4">
+      {timesheets.length === 0 ? (
+        <p className="text-center text-gray-500 py-8">No timesheets found</p>
+      ) : (
+        timesheets.map((timesheet) => (
+          <div
+            key={timesheet.id}
+            className="bg-gray-50 rounded-lg p-4 space-y-3"
+          >
+            <div className="flex justify-between items-start">
+              <div>
+                <p className="text-sm font-medium text-gray-900">
+                  Week {timesheet.weekNumber}
+                </p>
+                <p className="text-sm text-gray-500">
+                  {formatDateRange(timesheet.startDate, timesheet.endDate)}
+                </p>
+              </div>
+              <Badge status={timesheet.status} />
+            </div>
+            <div className="pt-2 border-t border-gray-200">
+              <Link
+                href={ROUTES.TIMESHEET_DETAIL(timesheet.id)}
+                className="text-sm font-medium text-primary-600"
+              >
+                {STATUS_CONFIG[timesheet.status].actionLabel} →
+              </Link>
+            </div>
+          </div>
+        ))
+      )}
+    </div>
+  );
+
+  // Desktop Table View
+  const DesktopView = () => (
+    <div className="hidden md:block overflow-x-auto">
       <table className="w-full">
         <thead>
           <tr className="border-b border-gray-200">
@@ -113,14 +148,7 @@ export default function TimesheetTable({
                 <td className="py-4 px-4 text-right">
                   <Link
                     href={ROUTES.TIMESHEET_DETAIL(timesheet.id)}
-                    className={cn(
-                      "text-sm font-medium transition-colors",
-                      timesheet.status === "COMPLETED"
-                        ? "text-primary-600 hover:text-primary-700"
-                        : timesheet.status === "INCOMPLETE"
-                          ? "text-primary-600 hover:text-primary-700"
-                          : "text-primary-600 hover:text-primary-700",
-                    )}
+                    className="text-sm font-medium text-primary-600 hover:text-primary-700"
                   >
                     {STATUS_CONFIG[timesheet.status].actionLabel}
                   </Link>
@@ -131,5 +159,12 @@ export default function TimesheetTable({
         </tbody>
       </table>
     </div>
+  );
+
+  return (
+    <>
+      <MobileView />
+      <DesktopView />
+    </>
   );
 }

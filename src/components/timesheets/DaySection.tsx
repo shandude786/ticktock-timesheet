@@ -21,9 +21,9 @@ export default function DaySection({
   onDeleteTask,
 }: DaySectionProps) {
   return (
-    <div className="flex gap-8 py-6 border-b border-gray-100 last:border-0">
+    <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 py-6 border-b border-gray-100 last:border-0">
       {/* Date Label */}
-      <div className="w-20 flex-shrink-0">
+      <div className="w-full sm:w-20 flex-shrink-0">
         <p className="text-sm font-medium text-gray-900">{formatDate(date)}</p>
       </div>
 

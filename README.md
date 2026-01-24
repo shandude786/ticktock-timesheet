@@ -6,7 +6,7 @@ A modern timesheet management application built for the Tentwenty Frontend Asses
 
 ## 🚀 Live Demo
 
-[https://ticktock-timesheet.vercel.app](https://ticktock-timesheet.vercel.app)
+[https://ticktock-timesheet-f92x8vz92-shandude786s-projects.vercel.app](https://ticktock-timesheet-f92x8vz92-shandude786s-projects.vercel.app/)
 
 ## 📦 Tech Stack
 

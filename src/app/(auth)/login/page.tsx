@@ -108,19 +108,6 @@ export default function LoginPage() {
               Sign in
             </Button>
           </form>
-
-          {/* Demo Credentials */}
-          <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-            <p className="text-sm text-gray-600 font-medium mb-2">
-              Demo Credentials:
-            </p>
-            <p className="text-sm text-gray-500">
-              Email: <span className="font-mono">john@tentwenty.com</span>
-            </p>
-            <p className="text-sm text-gray-500">
-              Password: <span className="font-mono">password123</span>
-            </p>
-          </div>
         </div>
       </div>
 
